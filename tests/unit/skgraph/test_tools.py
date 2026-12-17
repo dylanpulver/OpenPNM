@@ -167,6 +167,23 @@ class SKGRToolsTest:
         s = tools.get_cubic_shape(d)
         assert np.all(s == [5, 4, 3])
 
+    def test_iscoplanar(self):
+        iscoplanar = tools._funcs.iscoplanar
+        d = cubic(shape=[3, 3, 1])
+        assert iscoplanar(d)
+        assert iscoplanar(d['node.coords'])
+        d = cubic(shape=[3, 3, 3])
+        assert not iscoplanar(d)
+        assert not iscoplanar(d['node.coords'])
+
+    def test_get_domain_area_and_length(self):
+        d = cubic(shape=[3, 4, 5], spacing=1)
+        x = d['node.coords'][:, 0]
+        inlets = np.where(x == x.min())[0]
+        outlets = np.where(x == x.max())[0]
+        assert np.isclose(tools.get_domain_area(d, inlets, outlets), 12.0)
+        assert np.isclose(tools.get_domain_length(d, inlets, outlets), 2.0)
+
 
 if __name__ == '__main__':
     t = SKGRToolsTest()

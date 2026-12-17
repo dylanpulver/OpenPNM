@@ -396,7 +396,8 @@ def iscoplanar(network):
     Parameters
     ----------
     network : dict
-        The graph dictionary
+        The graph dictionary. For convenience it is also permissible to just
+        supply an N-by-3 array of coordinates.
 
     Returns
     -------
@@ -405,8 +406,11 @@ def iscoplanar(network):
         not (``False``)
 
     """
-    node_prefix = get_node_prefix(network)
-    coords = network[node_prefix + ".coords"]
+    try:
+        node_prefix = get_node_prefix(network)
+        coords = network[node_prefix + ".coords"]
+    except AttributeError:
+        coords = network
     if np.shape(coords)[0] < 3:
         raise Exception("At least 3 input pores are required")
 
