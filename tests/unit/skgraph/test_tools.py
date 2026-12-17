@@ -167,6 +167,17 @@ class SKGRToolsTest:
         s = tools.get_cubic_shape(d)
         assert np.all(s == [5, 4, 3])
 
+    def test_is_fully_connected(self):
+        d = {
+            'node.coords': np.arange(12.0).reshape(4, 3),
+            'edge.conns': np.array([[0, 1], [2, 3]]),
+        }
+        assert tools.is_fully_connected(d) is False
+        assert tools.is_fully_connected(d, inds=[0, 2]) is True
+        assert tools.is_fully_connected(d, inds=[0]) is False
+        d['edge.conns'] = np.array([[0, 1], [1, 2], [2, 3]])
+        assert tools.is_fully_connected(d) is True
+
 
 if __name__ == '__main__':
     t = SKGRToolsTest()

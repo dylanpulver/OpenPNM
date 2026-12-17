@@ -465,13 +465,13 @@ def is_fully_connected(network, inds=None):
     """
     am = dict_to_am(network)
     am = am.tolil()
-    inds = np.array(inds)
     temp = csgraph.connected_components(am, directed=False)[1]
     is_connected = np.unique(temp).size == 1
     Np = am.shape[0]
     Nt = int(am.nnz / 2)
     # Ensure all clusters are part of inds, if given
     if not is_connected and inds is not None:
+        inds = np.array(inds, dtype=int, ndmin=1)
         am.resize(Np + 1, Np + 1)
         am.rows[-1] = inds.tolist()
         am.data[-1] = np.arange(Nt, Nt + len(inds)).tolist()
